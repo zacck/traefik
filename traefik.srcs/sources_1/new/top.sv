@@ -29,6 +29,8 @@ module top(
     );
    
    logic sig_ctrl, sig_0, sig_1; 
+   
+   // Define FSM states
    enum {IDLE, INIT, SET_TIME, COUNTDOWN, DONE} state, state_next; 
      
    localparam DEF_TIME = 4'b1000; 
@@ -37,7 +39,6 @@ module top(
    logic [$clog2(FLASH_TIME + 1) - 1:0] cnt_flash;
     
     //Combinational logic for state transition
-    
     always_comb begin
         case(state)
             IDLE:       state_next =  (sig_ctrl) ? INIT : IDLE;
@@ -67,7 +68,7 @@ module top(
     // sequential logic to maintain what state we are in 
     always_ff @(posedge clk) state <= state_next;
     
-    
+ 
     always_ff @(posedge clk) begin
         case(state)
             INIT: begin
